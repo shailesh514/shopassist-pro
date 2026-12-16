@@ -118,10 +118,9 @@ def test_keyword_retrieval(query, expected_doc):
     assert expected_doc in [h["doc_id"] for h in hits]
 
 
-@pytest.mark.parametrize("query", ["do you sell used cars", "what's the weather in Hyderabad", "tell me a joke"])
+@pytest.mark.parametrize("query", ["do you sell used cars", "used cars", "what's the weather in Hyderabad", "tell me a joke"])
 def test_out_of_scope_returns_nothing(query):
     assert build_retriever().search_policy(query, k=3) == []
-
 
 def test_hybrid_mode_with_qdrant_and_reindexing():
     q = QdrantClient(location=":memory:")

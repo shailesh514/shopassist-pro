@@ -138,9 +138,11 @@ class HybridIndex:
 
         hits = []
         for i in candidates:
-            coverage = len(q_tokens & self._tokens[i]) / len(q_tokens) if q_tokens else 0.0
+            matched = len(q_tokens & self._tokens[i])
+            coverage = matched / len(q_tokens) if q_tokens else 0.0
             d = dense.get(i) if dense else None
-            relevant = coverage >= self.min_coverage or (d is not None and d >= self.min_dense)
+            enough_words = matched >= 2 or len(q_tokens) == 1
+            relevant = (coverage >= self.min_coverage and enough_words) or (d is not None and d >= self.min_dense)
             if not relevant:
                 continue
             rrf = sum(1 / (RRF_K + r[i]) for r in (bm25_rank, dense_rank) if i in r)

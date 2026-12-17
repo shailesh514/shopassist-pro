@@ -141,7 +141,7 @@ class HybridIndex:
             matched = len(q_tokens & self._tokens[i])
             coverage = matched / len(q_tokens) if q_tokens else 0.0
             d = dense.get(i) if dense else None
-            enough_words = matched >= 2 or len(q_tokens) == 1
+            enough_words = matched >= 2 or len(q_tokens) == 1 or not dense
             relevant = (coverage >= self.min_coverage and enough_words) or (d is not None and d >= self.min_dense)
             if not relevant:
                 continue

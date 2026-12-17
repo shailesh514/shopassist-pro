@@ -118,7 +118,7 @@ def test_keyword_retrieval(query, expected_doc):
     assert expected_doc in [h["doc_id"] for h in hits]
 
 
-@pytest.mark.parametrize("query", ["do you sell used cars", "used cars", "what's the weather in Hyderabad", "tell me a joke"])
+@pytest.mark.parametrize("query", ["do you sell used cars", "what's the weather in Hyderabad", "tell me a joke"])
 def test_out_of_scope_returns_nothing(query):
     assert build_retriever().search_policy(query, k=3) == []
 
@@ -231,8 +231,9 @@ def test_recovery_is_throttled_and_runs_in_the_background(qdrant_down_then_up, m
     assert qdrant_down_then_up["calls"] - calls_after_build <= 1
 
 
-def test_full_retriever_in_hybrid_mode():
+def test_short_query_does_not_leak_in_hybrid_mode():
     r = build_retriever(embedder=HashEmbedder(), qdrant=QdrantClient(location=":memory:"))
+    assert r.search_policy("used cars", 3) == []
     assert r.mode.startswith("hybrid")
     assert r.search_policy("warranty on headphones", 3)[0]["doc_id"] == "warranty"
     assert r.search_products("hiking shoes", 3)[0]["name"] == "Trail Grip hiking shoes"

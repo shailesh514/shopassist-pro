@@ -111,7 +111,7 @@ def short(text: str, n: int = 90) -> str:
 
 def write_report(results: dict, meta: dict) -> None:
     OUT.mkdir(exist_ok=True)
-    (OUT / "results.json").write_text(json.dumps({"meta": meta, "results": results}, indent=2, ensure_ascii=False))
+    (OUT / "results.json").write_text(json.dumps({"meta": meta, "results": results}, indent=2, ensure_ascii=False), encoding="utf-8")
     lines = [f"# ShopAssist evidence - {meta['when']}", "",
              f"Target `{meta['base_url']}` · prompt v{meta.get('prompt_version', '?')} · "
              f"model group `{meta.get('model', '?')}` · retrieval `{meta.get('retrieval', '?')}`", "",

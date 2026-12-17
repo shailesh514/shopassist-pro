@@ -1,3 +1,23 @@
+# ShopAssist Pro
+
+A chatbot that helps customers of a fictional online store (Northwind) with their orders, returns and store policies.
+Built with FastAPI, LangChain, a LiteLLM gateway, Redis and Qdrant, and run with Docker Compose.
+
+## About this project
+
+This is based on the reference code from my GenAI course. I used Claude to help me understand it and to guide
+my changes. I ran and tested everything on my own laptop.
+
+**What I did**
+- Ran the full 4-container stack and tested it with live chats.
+- Found a retrieval bug ("used cars" returned an unrelated answer), wrote a failing test, and fixed it.
+- Fixed a crash in the eval script on Windows.
+- Ran the gateway fallback drill: broke the main model on purpose, and the backup model answered.
+- Ran the live evaluation: **23/25** passed, and all pass marks were met (`experiments/results.md`).
+
+**Base app:** the agent loop, login, sessions and guardrails come from the course code. I studied them and can explain them.
+
+---
 # ShopAssist — production edition
 
 ShopAssist is the order-support assistant for Northwind Store (a fictional Indian online store). It's built with
